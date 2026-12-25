@@ -1,0 +1,24 @@
+name: WorldCore
+version: "${version}"
+main: dev.example.worldcore.WorldCorePlugin
+api-version: "${apiVersion}"
+description: Shared world and region data store for the mc-plugin ecosystem.
+author: Example
+load: POSTWORLD
+libraries:
+  - com.h2database:h2:${h2Version}
+commands:
+  worldcore:
+    description: Inspect WorldCore regions, their history, storage status and namespaces, and entry messages.
+    usage: /<command> region here | history <name|uuid> | info <name|uuid> | list [page] | region rename|retype|tag|merge ... | status | namespace list | namespace purge <namespace> | pos1 | pos2 | overlay create|delete ... | settlement create|list|rename|resize|delete ... | backup | notices <on|off>
+    aliases: [wc]
+permissions:
+  worldcore.region.view:
+    description: View regions, their properties, the regions of a world and their history.
+    default: true
+  worldcore.admin:
+    description: Use the status, namespace, region edit, overlay, settlement and backup subcommands.
+    default: op
+  worldcore.notices:
+    description: Receive entry messages and news from plugins, and turn them on or off.
+    default: true

@@ -1,0 +1,26 @@
+# Names of worlds WorldCore ignores, as a list, for example [world_nether].
+# WorldCore creates no regions in these worlds.
+ignored-worlds: []
+
+# Seconds before a player sees the entry message for the same region again.
+# 0 shows the message every time; a negative number is treated as 0.
+entry-message-cooldown-seconds: 300
+
+# Settlements made from generated villages. WorldCore turns a village into a settlement when a player's
+# loaded chunks reach it. Entries without a namespace mean minecraft. An empty list turns discovery off.
+settlements:
+  structures:
+    - minecraft:village_plains
+    - minecraft:village_desert
+    - minecraft:village_savanna
+    - minecraft:village_snowy
+    - minecraft:village_taiga
+  # Blocks added on every side of a village's box, from 0 to 64.
+  margin: 8
+
+# Days of history to keep for each event type, written as namespace:name. A type that is not listed is kept
+# forever. 0 means the type is not stored at all. Old rows are deleted at startup and every 24 hours.
+# Example:
+#   history-retention-days:
+#     ecosystem:resource_depleted: 30
+history-retention-days:
