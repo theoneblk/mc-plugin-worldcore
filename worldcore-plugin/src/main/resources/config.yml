@@ -1,0 +1,62 @@
+# Names of worlds WorldCore ignores, as a list, for example [world_nether].
+# WorldCore creates no regions in these worlds.
+ignored-worlds: []
+
+# Seconds before a player sees the entry message for the same region again.
+# 0 shows the message every time; a negative number is treated as 0.
+entry-message-cooldown-seconds: 300
+
+# Generated structures that become settlements when a player's loaded chunks reach them. Everywhere outside a
+# settlement is Wilderness. Entries without a namespace mean minecraft. An empty list turns discovery off.
+settlements:
+  structures:
+    - minecraft:village_plains
+    - minecraft:village_desert
+    - minecraft:village_savanna
+    - minecraft:village_snowy
+    - minecraft:village_taiga
+    - minecraft:pillager_outpost
+    - minecraft:mansion
+    - minecraft:desert_pyramid
+    - minecraft:jungle_pyramid
+    - minecraft:igloo
+    - minecraft:swamp_hut
+    - minecraft:ruined_portal
+    - minecraft:ruined_portal_desert
+    - minecraft:ruined_portal_jungle
+    - minecraft:ruined_portal_swamp
+    - minecraft:ruined_portal_mountain
+    - minecraft:ruined_portal_ocean
+    - minecraft:shipwreck
+    - minecraft:shipwreck_beached
+    - minecraft:ocean_ruin_cold
+    - minecraft:ocean_ruin_warm
+    - minecraft:monument
+    # Minecraft 26.3 and later
+    - minecraft:abandoned_camp_bamboo_jungle
+    - minecraft:abandoned_camp_birch_forest
+    - minecraft:abandoned_camp_cherry_grove
+    - minecraft:abandoned_camp_dappled_forest
+    - minecraft:abandoned_camp_flower_forest
+    - minecraft:abandoned_camp_forest
+    - minecraft:abandoned_camp_meadow
+    - minecraft:abandoned_camp_old_growth_birch_forest
+    - minecraft:abandoned_camp_old_growth_pine_taiga
+    - minecraft:abandoned_camp_old_growth_spruce_taiga
+    - minecraft:abandoned_camp_pale_garden
+    - minecraft:abandoned_camp_savanna
+    - minecraft:abandoned_camp_snowy_taiga
+    - minecraft:abandoned_camp_sparse_jungle
+    - minecraft:abandoned_camp_swamp
+    - minecraft:abandoned_camp_taiga
+    - minecraft:abandoned_camp_windswept_forest
+    - minecraft:abandoned_camp_wooded_badlands
+  # Blocks added on every side of a structure's box, from 0 to 64.
+  margin: 8
+
+# Days of history to keep for each event type, written as namespace:name. A type that is not listed is kept
+# forever. 0 means the type is not stored at all. Old rows are deleted at startup and every 24 hours.
+# Example:
+#   history-retention-days:
+#     example:door_opened: 30
+history-retention-days:
