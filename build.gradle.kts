@@ -13,7 +13,7 @@ scmVersion {
 val pluginVersion = providers.gradleProperty("releaseVersion").orNull ?: scmVersion.version
 
 val paperApiVersion = providers.gradleProperty("paperApiVersion")
-    .orElse("26.1.2.build.74-stable")
+    .orElse("26.1.+")
     .get()
 
 val paperApiTarget = providers.gradleProperty("paperApiTarget")

@@ -344,14 +344,17 @@ testImplementation("dev.example.worldcore:worldcore-testing:1.0.0-26.1")
   This override matches the version pinned by consumers. Otherwise Axion derives the build version
   from Git tags such as `v1.0.0` and uses snapshot versions between releases.
 - `.forgejo/workflows/ci.yml` builds and tests every Paper version in the `Makefile` on each push to
-  `master`, pull request and `v*` tag. When all of them pass, a push to `master` publishes snapshots of
-  `worldcore-api`, `worldcore-testing` and the installable `worldcore-plugin`, such as `1.0.1-26.1-SNAPSHOT`. A tag such as `v1.0.0` publishes
+  `master`, pull request and `v*` tag. Pushes to `master` and pull requests that change no source or
+  Gradle files are skipped; the `paths` lists in the workflow say which files count. When all of
+  them pass, a push to `master` publishes snapshots of `worldcore-api`, `worldcore-testing` and the
+  installable `worldcore-plugin`, such as `1.0.1-26.1-SNAPSHOT`. A tag such as `v1.0.0` publishes
   `1.0.0-26.1` and so on, then creates a release without attached files. Publishing needs the
   Actions secret `PACKAGES_TOKEN`: an access token with the `write:package` scope.
-- A `v*` tag also uploads each plugin jar from the package registry to Modrinth, as one version for each Paper version. A build
-  against a Paper API that is not `-stable` is marked beta. This needs the Actions variable
+- A `v*` tag also uploads each plugin jar from the package registry to Modrinth, as one release for each Paper version.
+  This needs the Actions variable
   `MODRINTH_PROJECT_ID` and the Actions secret `MODRINTH_TOKEN`: a Modrinth token with the
   `CREATE_VERSION` scope. The Minecraft versions listed for each jar are `game` in the workflow's
-  `modrinth` job; update them when a new patch version is supported.
+  `modrinth` job; update them when a new patch version is supported. Without
+  `MODRINTH_PROJECT_ID` the upload is skipped.
 - `./gradlew :worldcore-plugin:lookupBenchmark` times base region lookups on 5,000 regions. It is a
   plain program, not a test.

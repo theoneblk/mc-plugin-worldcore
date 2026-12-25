@@ -1,12 +1,13 @@
 # Shared Makefile for every mc-plugin-* repository. Keep it byte-identical
 # across repositories: per-project details are detected below.
 
-# paper_api:api_target:java
+# paper_api:api_target:java, where 26.4.+ is the newest build of any 26.4 patch
+# and channel. Gradle looks for a newer one once a day.
 PAPER_TARGETS := \
-	26.1.2.build.74-stable:26.1:25 \
-	26.2.build.135-stable:26.2:25 \
-	26.3.build.273-stable:26.3:25 \
-	26.4.build.64-alpha:26.4:25
+	26.1.+:26.1:25 \
+	26.2.+:26.2:25 \
+	26.3.+:26.3:25 \
+	26.4.+:26.4:25
 
 # Number of Paper targets build-all runs at once. Override with JOBS=n.
 JOBS ?= $(words $(PAPER_TARGETS))

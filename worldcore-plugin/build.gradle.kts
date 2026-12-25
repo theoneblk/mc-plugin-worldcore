@@ -62,7 +62,7 @@ val publishedJar = configurations.detachedConfiguration(
 modrinth {
     projectId.set(providers.environmentVariable("MODRINTH_PROJECT_ID"))
     versionNumber.set(rootProject.extra["publishedVersion"] as String)
-    versionType.set(if (paperApiVersion.endsWith("-stable")) "release" else "beta")
+    versionType.set("release")
     changelog.set("")
     uploadFile.set(provider { publishedJar.singleFile })
     autoAddDependsOn.set(false) // it would download the jar in every build
