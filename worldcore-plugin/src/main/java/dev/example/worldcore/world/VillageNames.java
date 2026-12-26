@@ -7,7 +7,7 @@ import java.util.Set;
 
 /**
  * Ids and names for villages turned into settlements. The same village always gets the same id, and its name
- * depends only on the id unless a settlement already uses it. Ported from Reputation's discovered settlements.
+ * depends only on the id unless a settlement already uses it.
  */
 public final class VillageNames {
 

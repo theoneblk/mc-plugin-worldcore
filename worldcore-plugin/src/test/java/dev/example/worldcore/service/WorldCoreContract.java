@@ -541,6 +541,33 @@ abstract class WorldCoreContract {
     }
 
     @Test
+    void oneActivePluginAtATimeProvidesTheSharedTemperature() {
+        WorldCore core = create(clock);
+        Plugin alpha = plugin("Alpha", true);
+        Namespace first = core.claim(alpha);
+        Namespace second = core.claim(plugin("Beta", true));
+        assertTrue(core.query(WorldCore.TEMPERATURE, world, 0, 0, 0).isEmpty());
+        first.registerQuery(WorldCore.TEMPERATURE, (w, x, y, z) -> OptionalDouble.of(1));
+        first.registerQuery(WorldCore.TEMPERATURE, (w, x, y, z) -> OptionalDouble.of(2));
+        assertThrows(IllegalStateException.class,
+                () -> second.registerQuery(WorldCore.TEMPERATURE, (w, x, y, z) -> OptionalDouble.of(3)));
+        assertEquals(OptionalDouble.of(2), core.query(WorldCore.TEMPERATURE, world, 0, 0, 0));
+        pluginDisabled(alpha);
+        assertTrue(core.query(WorldCore.TEMPERATURE, world, 0, 0, 0).isEmpty());
+        second.registerQuery(WorldCore.TEMPERATURE, (w, x, y, z) -> OptionalDouble.of(3));
+        assertEquals(OptionalDouble.of(3), core.query(WorldCore.TEMPERATURE, world, 0, 0, 0));
+    }
+
+    @Test
+    void aSharedKeyIsOnlyForQueriesAndOtherWorldCoreKeysAreRefused() {
+        Namespace ns = create(clock).claim(plugin("Alpha", true));
+        assertThrows(IllegalArgumentException.class,
+                () -> ns.registerQuery(WorldCore.SETTLEMENT, (w, x, y, z) -> OptionalDouble.of(1)));
+        assertThrows(IllegalArgumentException.class,
+                () -> ns.registerFragment(WorldCore.TEMPERATURE, (player, r) -> null));
+    }
+
+    @Test
     void pluginDisabledDropsItsQueriesAndFragmentsButNotOthers() {
         WorldCore core = create(clock);
         Plugin alpha = plugin("Alpha", true);

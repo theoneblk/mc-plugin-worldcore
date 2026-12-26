@@ -4,7 +4,7 @@ package dev.example.worldcore.api;
 public final class ApiVersion {
 
     /** The API version this build of WorldCore provides. */
-    public static final String CURRENT = "1.0.0";
+    public static final String CURRENT = "1.1.0";
 
     private ApiVersion() {
     }

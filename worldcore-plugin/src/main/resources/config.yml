@@ -22,5 +22,5 @@ settlements:
 # forever. 0 means the type is not stored at all. Old rows are deleted at startup and every 24 hours.
 # Example:
 #   history-retention-days:
-#     ecosystem:resource_depleted: 30
+#     example:resource_depleted: 30
 history-retention-days:

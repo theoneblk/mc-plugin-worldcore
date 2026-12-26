@@ -2,7 +2,7 @@
 
 WorldCore is a Paper plugin that gives each base region of a world a stable identity, and gives
 other plugins a shared place to keep properties against worlds and regions. The API version is
-1.0.0.
+1.1.0.
 
 ## What this version does
 
@@ -132,10 +132,8 @@ The base region and an overlay region use separate action bar lines, so one does
 other. A player does not see the same region again until the cooldown has passed. Players who turn
 entry messages off see nothing, and a skipped message does not start the cooldown.
 
-`/worldcore notices off` also hides the news that other plugins publish: Ecosystem's resource
-alerts and goals, SeasonCycle's announcements, and Reputation's news about standings, wanted players and
-bounties. Wanted and bounty news still reaches the players it is about. Answers to a player's own actions and
-HardcoreRespawn's messages are always shown.
+`/worldcore notices off` also hides the news that other plugins publish. News still reaches the players it
+is about, and answers to a player's own actions are always shown.
 
 ## Permissions
 
@@ -161,7 +159,7 @@ settlements:
     - minecraft:village_taiga
   margin: 8
 history-retention-days:
-  # ecosystem:resource_depleted: 30
+  # example:resource_depleted: 30
 ```
 
 A file that is not valid YAML, or a value of the wrong type, is an error: WorldCore logs what is wrong and
@@ -206,11 +204,7 @@ them from the same folder:
 | Zip | Goes to, in `plugins` |
 | --- | --- |
 | `WorldCore.zip` | `WorldCore/data/worldcore.mv.db` |
-| `Ecosystem.zip` | `Ecosystem/data/ecosystem.mv.db` |
-| `HardcoreRespawn.zip` | `HardcoreRespawn/data/hardcorerespawn.mv.db` |
-| `Metabolism.zip` | `Metabolism/data/metabolism.mv.db` |
-| `Reputation.zip` | `Reputation/data/reputation.mv.db` |
-| `SeasonCycle.zip` | `SeasonCycle/data/seasoncycle.mv.db` |
+| `<Plugin>.zip`, one for each other plugin | `<Plugin>/data/<plugin>.mv.db`, with the file name in lower case |
 
 The backup has no config files and no worlds. To copy those too, or to back up with the server stopped,
 copy the whole `plugins` folder and the worlds. Copying while the server runs can capture a save that has
@@ -220,7 +214,7 @@ not finished.
 
 1. Add WorldCore to `depend` in `plugin.yml`.
 
-2. Add the API as a compile-only dependency. The API version is 1.0.0. Plugins built against 1.0.0 require WorldCore 1.x. The artifact is in the
+2. Add the API as a compile-only dependency. The API version is 1.1.0. A plugin needs a WorldCore 1.x that is not older than the API it was built against. The artifact is in the
    Forgejo package registry:
 
    ```kotlin
@@ -229,7 +223,7 @@ not finished.
    }
 
    dependencies {
-       compileOnly("dev.example.worldcore:worldcore-api:1.0.0-26.1") // the Paper version you build for
+       compileOnly("dev.example.worldcore:worldcore-api:1.1.0-26.1") // the Paper version you build for
    }
    ```
 
@@ -267,10 +261,11 @@ not finished.
    plugins do not overwrite each other. Use `show` for a short message and `setLine` for a line that
    lasts. Use `sidebar()` instead of a scoreboard of your own: each plugin sets a section, and WorldCore
    shows them together. Above the sections, it shows the current settlement and the local temperature
-   from `seasoncycle:temperature` when available. Each row updates once a second.
+   from the shared query `WorldCore.TEMPERATURE` (`worldcore:temperature`) while a plugin provides it. Each row updates once a second.
 
 7. Add conditions with `replaceConditions`, read the conditions of a region with `conditions(region)`
-   and the tags of a region with `tags(region)`. Register a location query with `registerQuery`, and
+   and the tags of a region with `tags(region)`. Register a location query with `registerQuery`: under a key of your own, or under
+   `WorldCore.TEMPERATURE`, which one plugin at a time may provide. Also
    register an entry message line with `registerFragment`. Record history with `record`, and read it
    with `history(target, limit)`.
 
@@ -331,7 +326,7 @@ Unit tests can use `FakeWorldCore` from the
 server:
 
 ```kotlin
-testImplementation("dev.example.worldcore:worldcore-testing:1.0.0-26.1")
+testImplementation("dev.example.worldcore:worldcore-testing:1.1.0-26.1")
 ```
 
 ## Building

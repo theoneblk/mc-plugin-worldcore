@@ -7,11 +7,11 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
-/** The ids and names of discovered villages. The expected values come from Reputation's original algorithm. */
+/** The ids and names of discovered villages. The expected values are fixed: a village must keep its id and name. */
 class VillageNamesTest {
 
     @Test
-    void idsMatchReputationForKeysWorldsAndChunks() {
+    void idsAreStableForKeysWorldsAndChunks() {
         assertEquals("village_plains_0_0", VillageNames.idOf("minecraft:village_plains", "", 0, 0));
         assertEquals("village_desert_-3_7", VillageNames.idOf("minecraft:village_desert", "", -3, 7));
         assertEquals("village_taiga_nether_world_12_-40",
@@ -22,7 +22,7 @@ class VillageNamesTest {
     }
 
     @Test
-    void namesMatchReputationForFixedIds() {
+    void namesAreStableForFixedIds() {
         assertEquals("Millhollow", VillageNames.nameFor("village_plains_0_0", List.of()));
         assertEquals("Ashcrest", VillageNames.nameFor("village_desert_-3_7", List.of()));
         assertEquals("Elderton", VillageNames.nameFor("village_taiga_nether_world_12_-40", List.of()));

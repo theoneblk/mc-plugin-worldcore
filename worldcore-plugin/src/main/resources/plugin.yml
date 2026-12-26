@@ -2,7 +2,7 @@ name: WorldCore
 version: "${version}"
 main: dev.example.worldcore.WorldCorePlugin
 api-version: "${apiVersion}"
-description: Shared world and region data store for the mc-plugin ecosystem.
+description: Shared world and region data store for other plugins.
 author: Example
 load: POSTWORLD
 libraries:

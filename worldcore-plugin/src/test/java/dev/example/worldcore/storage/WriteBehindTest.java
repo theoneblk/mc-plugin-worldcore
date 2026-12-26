@@ -49,7 +49,7 @@ class WriteBehindTest {
     private final Logger logger = Logger.getAnonymousLogger();
     private final WorldRow world = new WorldRow(UUID.randomUUID(), "alpha", 1L, 512, true);
     private final WorldRow otherWorld = new WorldRow(UUID.randomUUID(), "beta", 2L, 512, true);
-    private final PropertyId id = new PropertyId(world.id(), "ecosystem", "level");
+    private final PropertyId id = new PropertyId(world.id(), "example", "level");
     private final PropertyRow property = new PropertyRow(id, "DOUBLE", "2.5", 10L);
     private WriteBehind writeBehind;
 
@@ -287,7 +287,7 @@ class WriteBehindTest {
         assertTrue(System.nanoTime() - start < Duration.ofSeconds(4).toNanos(), "close must respect its limit");
         assertEquals(3, unsaved.size(), unsaved.toString());
         assertTrue(unsaved.stream().anyMatch(line -> line.startsWith("world " + world.id())));
-        assertTrue(unsaved.stream().anyMatch(line -> line.startsWith("property ecosystem:level")));
+        assertTrue(unsaved.stream().anyMatch(line -> line.startsWith("property example:level")));
         assertTrue(unsaved.stream().anyMatch(line -> line.contains("village") && line.contains("3, -4")));
         assertFalse(storage.isClosed(), "the hanging write may still use the database");
         assertEquals(1, captured.severeCount());

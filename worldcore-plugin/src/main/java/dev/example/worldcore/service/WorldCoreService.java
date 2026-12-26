@@ -84,7 +84,7 @@ public final class WorldCoreService implements WorldCore {
     private final PropertyStore properties;
     private final ConditionStore conditions;
     private final TagStore tags;
-    private final Map<Key, LocationQuery> queries = new HashMap<>();
+    private final Map<Key, ProvidedQuery> queries = new HashMap<>();
     private final Map<Key, EntryFragment> fragments = new HashMap<>();
     /** The exception classes of failed settlement change listeners that have been logged. */
     private final Set<String> loggedListenerFailures = new HashSet<>();
@@ -456,7 +456,7 @@ public final class WorldCoreService implements WorldCore {
         if (!namespaces.isHeldBy(name, plugin)) {
             return;
         }
-        queries.keySet().removeIf(key -> key.namespace().equals(name));
+        queries.values().removeIf(provided -> provided.namespace().equals(name));
         fragments.keySet().removeIf(key -> key.namespace().equals(name));
     }
 
@@ -768,14 +768,14 @@ public final class WorldCoreService implements WorldCore {
     public OptionalDouble query(Key key, UUID world, int x, int y, int z) {
         Objects.requireNonNull(key, "key");
         Objects.requireNonNull(world, "world");
-        LocationQuery query = queries.get(key);
-        if (query == null
+        ProvidedQuery provided = queries.get(key);
+        if (provided == null
                 || !loadedChunks.isLoaded(world, Math.floorDiv(x, CHUNK_SIZE), Math.floorDiv(z, CHUNK_SIZE))) {
             return OptionalDouble.empty();
         }
         OptionalDouble value;
         try {
-            value = query.at(world, x, y, z);
+            value = provided.query().at(world, x, y, z);
         } catch (RuntimeException e) {
             logFailedQuery(key, "it threw an exception", e);
             return OptionalDouble.empty();
@@ -1145,8 +1145,15 @@ public final class WorldCoreService implements WorldCore {
             Objects.requireNonNull(key, "key");
             Objects.requireNonNull(query, "query");
             requireHeld();
-            requireOwnKey(key);
-            queries.put(key, query);
+            if (!key.equals(TEMPERATURE)) {
+                requireOwnKey(key);
+            }
+            ProvidedQuery existing = queries.get(key);
+            if (existing != null && !existing.namespace().equals(name)) {
+                throw new IllegalStateException("The query " + key + " is already provided by "
+                        + existing.namespace());
+            }
+            queries.put(key, new ProvidedQuery(name, query));
         }
 
         @Override
@@ -1174,5 +1181,9 @@ public final class WorldCoreService implements WorldCore {
                 throw new IllegalArgumentException("Key " + key + " is not in the namespace " + name);
             }
         }
+    }
+
+    /** A query and the namespace that registered it, which for a shared key is not the key's own. */
+    private record ProvidedQuery(String namespace, LocationQuery query) {
     }
 }

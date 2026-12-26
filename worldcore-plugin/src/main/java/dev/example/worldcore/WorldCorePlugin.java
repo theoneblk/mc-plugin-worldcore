@@ -4,7 +4,6 @@ import dev.example.worldcore.actionbar.ActionBarService;
 import dev.example.worldcore.api.ConfigException;
 import dev.example.worldcore.api.ConfigFile;
 import dev.example.worldcore.api.StorageException;
-import dev.example.worldcore.api.Key;
 import org.bukkit.entity.Player;
 import net.kyori.adventure.text.Component;
 import dev.example.worldcore.api.WorldCore;
@@ -60,7 +59,6 @@ public final class WorldCorePlugin extends JavaPlugin {
     private static final long TICK_PERIOD = 100L;
     private static final long ACTION_BAR_PERIOD = 2L;
     private static final Duration SAVE_LIMIT = Duration.ofSeconds(30);
-    private static final Key TEMPERATURE = new Key("seasoncycle", "temperature");
     private static final long CHECK_PERIOD = 20L;
     private static final int DEFAULT_ENTRY_COOLDOWN_SECONDS = 300;
     private static final String HISTORY_RETENTION = "history-retention-days";
@@ -192,7 +190,7 @@ public final class WorldCorePlugin extends JavaPlugin {
                 int y = location.getBlockY();
                 int z = location.getBlockZ();
                 return SidebarService.locationLines(service.settlement(world, x, y, z).map(region -> region.name()),
-                        service.query(TEMPERATURE, world, x, y, z));
+                        service.query(WorldCore.TEMPERATURE, world, x, y, z));
             });
         }, CHECK_PERIOD, CHECK_PERIOD);
         service.setRetention(historyRetention());

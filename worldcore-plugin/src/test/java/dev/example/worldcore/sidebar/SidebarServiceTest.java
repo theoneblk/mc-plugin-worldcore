@@ -30,7 +30,7 @@ import org.mockito.MockedStatic;
 
 class SidebarServiceTest {
 
-    private static final Key SEASON = new Key("seasoncycle", "season");
+    private static final Key SEASON = new Key("calendar", "season");
     private static final Key WATER = new Key("water", "level");
 
     private final UUID id = UUID.randomUUID();
@@ -87,7 +87,7 @@ class SidebarServiceTest {
         season("Spring");
         assertEquals(texts("Status", "Season", "Spring", "", "Water", "80%"), shown);
 
-        service.forgetNamespace("seasoncycle");
+        service.forgetNamespace("calendar");
         assertEquals(texts("Status", "Water", "80%"), shown);
         service.clearSection(WATER, id);
         assertSame(own, current);

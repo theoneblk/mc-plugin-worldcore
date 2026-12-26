@@ -4,7 +4,7 @@ import java.util.Objects;
 import java.util.regex.Pattern;
 
 /**
- * A namespaced identifier such as {@code ecosystem:forest}.
+ * A namespaced identifier such as {@code example:forest}.
  *
  * @param namespace the owning namespace, lower case letters, digits or underscores
  * @param name the name within the namespace, lower case letters, digits or underscores

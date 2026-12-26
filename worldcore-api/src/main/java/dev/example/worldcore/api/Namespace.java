@@ -75,12 +75,14 @@ public interface Namespace {
     void record(HistoryEvent event);
 
     /**
-     * Registers the query for a key in this namespace. Registering again replaces the earlier query.
-     * The query is dropped when this plugin is disabled.
+     * Registers the query for a key in this namespace, or for the shared {@link WorldCore#TEMPERATURE}.
+     * Registering again replaces this plugin's earlier query. The query is dropped when this plugin is
+     * disabled.
      *
-     * @param key the key to register under; must belong to this namespace
+     * @param key the key to register under; must belong to this namespace or be the shared key
      * @param query the query to call
-     * @throws IllegalArgumentException if the key belongs to another namespace
+     * @throws IllegalArgumentException if the key belongs to another namespace and is not shared
+     * @throws IllegalStateException if another plugin already provides the shared key
      */
     void registerQuery(Key key, LocationQuery query);
 

@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class PropertyKeyTest {
 
-    private static final Key NAME = new Key("ecosystem", "level");
+    private static final Key NAME = new Key("example", "level");
 
     @Test
     void acceptsStringAndDouble() {

@@ -48,6 +48,15 @@ public interface WorldCore {
     Key SETTLEMENT = new Key("worldcore", "settlement");
 
     /**
+     * The shared query for the temperature at a block, on the scale of {@code Block#getTemperature}. Any
+     * plugin may provide it with {@link Namespace#registerQuery}, one at a time, and any plugin may read it
+     * with {@link #query}. It is empty while no plugin provides it.
+     *
+     * @since 1.1.0
+     */
+    Key TEMPERATURE = new Key("worldcore", "temperature");
+
+    /**
      * Connects a plugin to the running WorldCore. Call it first in {@code onEnable}. If it throws, log the
      * message and disable the plugin.
      *
@@ -72,7 +81,7 @@ public interface WorldCore {
     /**
      * Returns the API version this WorldCore provides.
      *
-     * @return the API version, such as {@code 1.0.0}
+     * @return the API version, such as {@code 1.1.0}
      */
     String apiVersion();
 

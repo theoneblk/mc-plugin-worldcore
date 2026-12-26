@@ -9,14 +9,14 @@ class KeyTest {
 
     @Test
     void acceptsLowerCaseLettersDigitsAndUnderscores() {
-        Key key = new Key("ecosystem_2", "forest_01");
-        assertEquals("ecosystem_2", key.namespace());
+        Key key = new Key("example_2", "forest_01");
+        assertEquals("example_2", key.namespace());
         assertEquals("forest_01", key.name());
     }
 
     @Test
     void rejectsUpperCaseSpacesAndDashes() {
-        assertThrows(IllegalArgumentException.class, () -> new Key("Ecosystem", "forest"));
+        assertThrows(IllegalArgumentException.class, () -> new Key("Example", "forest"));
         assertThrows(IllegalArgumentException.class, () -> new Key("eco", "for est"));
         assertThrows(IllegalArgumentException.class, () -> new Key("eco", "forest-1"));
     }
@@ -42,14 +42,14 @@ class KeyTest {
 
     @Test
     void parsesNamespaceAndName() {
-        Key key = Key.parse("ecosystem:forest");
-        assertEquals(new Key("ecosystem", "forest"), key);
-        assertEquals("ecosystem:forest", key.toString());
+        Key key = Key.parse("example:forest");
+        assertEquals(new Key("example", "forest"), key);
+        assertEquals("example:forest", key.toString());
     }
 
     @Test
     void parseRejectsMissingColon() {
-        assertThrows(IllegalArgumentException.class, () -> Key.parse("ecosystemforest"));
+        assertThrows(IllegalArgumentException.class, () -> Key.parse("exampleforest"));
     }
 
     @Test

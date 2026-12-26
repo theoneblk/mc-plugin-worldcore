@@ -63,7 +63,7 @@ public final class HistoryRetention {
     /**
      * Tells whether a history row of this type is stored at all.
      *
-     * @param type the type, such as {@code ecosystem:resource_depleted}
+     * @param type the type, such as {@code example:resource_depleted}
      * @return false only for a listed type with 0 days
      */
     public boolean keeps(String type) {

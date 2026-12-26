@@ -61,6 +61,6 @@ class ApiVersionTest {
 
     @Test
     void currentIsOneZeroZero() {
-        assertEquals("1.0.0", ApiVersion.CURRENT);
+        assertEquals("1.1.0", ApiVersion.CURRENT);
     }
 }

@@ -48,7 +48,7 @@ public interface Storage extends AutoCloseable {
     /**
      * Deletes the history rows of one type that happened before a time.
      *
-     * @param type the exact type, such as {@code ecosystem:resource_depleted}
+     * @param type the exact type, such as {@code example:resource_depleted}
      * @param before the time in epoch milliseconds; a row at exactly this time is kept
      * @return the number of rows deleted
      * @throws StorageException if the rows could not be deleted

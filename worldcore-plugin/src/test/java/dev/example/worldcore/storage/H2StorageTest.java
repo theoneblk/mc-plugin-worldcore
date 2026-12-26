@@ -38,10 +38,10 @@ class H2StorageTest {
     private final RegionRow withoutCell = new RegionRow(regionB, world, null, null,
             "Gr\u00fcn \u6f22\u5b57", "worldcore:plains", "owner2", 2_000L, null,
             new Box(-20, -64, 5, 30, 319, 40), 3);
-    private final PropertyId stringId = new PropertyId(world, "ecosystem", "note");
+    private final PropertyId stringId = new PropertyId(world, "example", "note");
     private final PropertyRow stringRow = new PropertyRow(stringId, "STRING",
             "He said \"hi\"; it's \u00fcn\u00efcode \u6f22\u5b57", 3_000L);
-    private final PropertyId doubleId = new PropertyId(regionA, "ecosystem", "level");
+    private final PropertyId doubleId = new PropertyId(regionA, "example", "level");
     private final PropertyRow doubleRow = new PropertyRow(doubleId, "DOUBLE", "1.5", 4_000L);
     private final ConditionId zoneId = new ConditionId(regionA, "alpha", "zone");
     private final ConditionRow zoneRow = new ConditionRow(zoneId, "high \"risk\"; \u6f22", 5_000L);
