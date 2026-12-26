@@ -122,7 +122,7 @@ jobs:
     container:
       image: data.forgejo.org/oci/node:24-trixie
     steps:
-      - uses: https://data.forgejo.org/actions/forgejo-reslease@v2.13.4
+      - uses: https://data.forgejo.org/actions/forgejo-release@v2.13.4
         with:
           direction: upload
           url: ${{ forge.server_url }}
